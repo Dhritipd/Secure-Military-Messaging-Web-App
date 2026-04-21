@@ -1,0 +1,7 @@
+# IDEs
+.idea/
+.vscode/
+*.swp
+.DS_Store
+
+# Root level ignores if any
