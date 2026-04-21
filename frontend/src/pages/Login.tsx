@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
-import { useAuthStore } from '../store/authStore';
 import { Shield, Lock } from 'lucide-react';
 
 export default function Login() {
@@ -8,14 +7,13 @@ export default function Login() {
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
   const navigate = useNavigate();
-  const setAuth = useAuthStore((state) => state.setAuth);
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
     setError('');
     
     try {
-      const response = await fetch('http://localhost:8000/api/auth/login', {
+      const response = await fetch('http://127.0.0.1:8000/api/auth/login', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -27,7 +25,7 @@ export default function Login() {
         throw new Error('Invalid credentials');
       }
 
-      const data = await response.json();
+      await response.json();
       
       // In a real scenario, we should retrieve the user's private key 
       // from local storage. For now, since Phase 1 doesn't persist the key 

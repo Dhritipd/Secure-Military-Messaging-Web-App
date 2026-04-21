@@ -1,16 +1,27 @@
 from datetime import datetime, timedelta
 from typing import Optional
-from passlib.context import CryptContext
+import bcrypt
 import jwt
 from src.core.config import settings
 
-pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
-
 def verify_password(plain_password: str, hashed_password: str) -> bool:
-    return pwd_context.verify(plain_password, hashed_password)
+    pwd_bytes = plain_password.encode('utf-8')
+    if len(pwd_bytes) > 71:
+        pwd_bytes = pwd_bytes[:71]
+        
+    return bcrypt.checkpw(
+        pwd_bytes, 
+        hashed_password.encode('utf-8')
+    )
 
 def get_password_hash(password: str) -> str:
-    return pwd_context.hash(password)
+    # Ensure password isn't over 72 bytes before hashing
+    pwd_bytes = password.encode('utf-8')
+    if len(pwd_bytes) > 71:
+        pwd_bytes = pwd_bytes[:71]
+    
+    salt = bcrypt.gensalt()
+    return bcrypt.hashpw(pwd_bytes, salt).decode('utf-8')
 
 def create_access_token(subject: str, expires_delta: Optional[timedelta] = None) -> str:
     if expires_delta:

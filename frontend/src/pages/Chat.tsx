@@ -1,12 +1,11 @@
-import React, { useEffect, useState, useRef } from 'react';
+import React, { useEffect, useState } from 'react';
 import { io, Socket } from 'socket.io-client';
 import { useAuthStore } from '../store/authStore';
-import { useChatStore, ChatMessage } from '../store/chatStore';
-import { encryptMessage, decryptMessage, exportPublicKey, importPublicKey, deriveSharedSecret } from '../lib/encryption';
+import { useChatStore, type ChatMessage } from '../store/chatStore';
 import { LogOut, Send, Clock, ShieldAlert } from 'lucide-react';
 
 export default function Chat() {
-  const { token, user, privateKey, logout } = useAuthStore();
+  const { token, user, logout } = useAuthStore();
   const { messages, addMessage, removeMessage } = useChatStore();
   const [socket, setSocket] = useState<Socket | null>(null);
   const [inputValue, setInputValue] = useState('');
@@ -18,7 +17,7 @@ export default function Chat() {
   useEffect(() => {
     if (!token) return;
 
-    const newSocket = io('http://localhost:8000', {
+    const newSocket = io('http://127.0.0.1:8000', {
       auth: { token },
       transports: ['websocket'],
     });
@@ -66,7 +65,7 @@ export default function Chat() {
     addMessage(mockupMessage);
     
     // Trigger local countdown timer for the sender's UI
-    startLocalTimer(mockupMessage.id, parseInt(mockupMessage.self_destruct_time));
+    startLocalTimer(mockupMessage.id, parseInt(mockupMessage.self_destruct_time || '15'));
     setInputValue('');
   };
 

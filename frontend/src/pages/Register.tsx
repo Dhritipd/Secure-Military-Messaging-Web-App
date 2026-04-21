@@ -23,7 +23,7 @@ export default function Register() {
       const pubKeyBase64 = await exportPublicKey(keyPair.publicKey);
 
       // 2. Register user to backend with their public key
-      const response = await fetch('http://localhost:8000/api/auth/register', {
+      const response = await fetch('http://127.0.0.1:8000/api/auth/register', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -42,7 +42,7 @@ export default function Register() {
       const userData = await response.json();
 
       // 3. Automatically login the user
-      const loginResponse = await fetch('http://localhost:8000/api/auth/login', {
+      const loginResponse = await fetch('http://127.0.0.1:8000/api/auth/login', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
